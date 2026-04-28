@@ -7,6 +7,8 @@ from app.models import delete_task
 
 def ver_tarea_service (db_params,task_id):
     rows = get_tasks(db_params,task_id)
+    if not row:
+        return None
     return {
         "id": rows[0],
         "titulo": rows[1],
